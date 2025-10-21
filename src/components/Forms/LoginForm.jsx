@@ -8,20 +8,28 @@ const schema = yup.object({
 	password: yup.string().required("Password is required").min(6, "Password not valid"),
 })
 
-const LoginForm = () => {
+const LoginForm = ({setCurrentFormState}) => {
 	const {
 		register,
 		handleSubmit,
+		reset,
 		formState: {
 			errors,
-		}
+		},
 	} = useForm({
 		mode: "all",
 		resolver: yupResolver(schema),
 	})
 
 	const onSubmit = (data) => {
-		console.log(data)
+
+		//localStorage.setItem("password", data.password)
+		if (localStorage.getItem("password") === data.password) {
+			reset()
+			alert("Success!")
+		} else {
+			alert("Wrong password!")
+		}
 	}
 
 	return (
@@ -47,9 +55,9 @@ const LoginForm = () => {
 				<input type="submit" className="submit-button" value="Log In"/>
 			</form>
 			<div className="form-links-holder">
-				<a className="form-link-1">Create Account</a>
+				<a className="form-link-1" onClick={() => setCurrentFormState('register')}>Create Account</a>
 				<p>Or</p>
-				<a className="form-link-2">Forgot Password?</a>
+				<a className="form-link-2" onClick={() => setCurrentFormState('forgot1')}>Forgot Password?</a>
 			</div>
 		</div>
 	)

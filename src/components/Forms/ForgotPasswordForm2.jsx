@@ -8,7 +8,7 @@ const schema = yup.object({
 	repeatNewPassword: yup.string().required("Repeat your password").oneOf([yup.ref("newPassword"), null], "Passwords must match!"),
 })
 
-const ForgotPasswordForm2 = () => {
+const ForgotPasswordForm2 = ({setCurrentFormState}) => {
 	const {
 		register,
 		handleSubmit,
@@ -21,7 +21,8 @@ const ForgotPasswordForm2 = () => {
 	})
 
 	const onSubmit = (data) => {
-		console.log(data)
+		localStorage.setItem("password", data.newPassword)
+		setCurrentFormState('login')
 	}
 
 	return (
@@ -48,8 +49,8 @@ const ForgotPasswordForm2 = () => {
 				<input type="submit" className="submit-button" id="forgot-button" value="Reset Password"/>
 			</form>
 			<div className="form-links-holder" id="form-forgot-links-holder2">
-				<a className="form-link-3">Sign In</a>
-				<a className="form-link-3">Sign Up</a>
+				<a className="form-link-3" onClick={() => setCurrentFormState('login')}>Sign In</a>
+				<a className="form-link-3" onClick={() => setCurrentFormState('register')}>Sign Up</a>
 			</div>
 		</div>
 	)

@@ -5,14 +5,14 @@ import InputField from "../InputField/InputField"
 
 const schema = yup.object({
 	firstName: yup.string().required("First name is required").min(2, "Miminum length is 2"),
-	lastName: yup.string().min(2, "Minimum length is 2"),
+	lastName: yup.string(),
 	username: yup.string().required("Username is required").min(2, "Minimum length is 2"),
 	email: yup.string().required("Email is required").email("Email not correct"),
 	password: yup.string().required("Password is required").min(6, "Password not valid"),
 	repeatPassword: yup.string().required("Repeat your password").oneOf([yup.ref("password"), null], "Passwords must match!"),
 })
 
-const RegisterForm = () => {
+const RegisterForm = ({setCurrentFormState}) => {
 	const {
 		register,
 		handleSubmit,
@@ -25,8 +25,30 @@ const RegisterForm = () => {
 	})
 
 	const onSubmit = (data) => {
-		console.log(data)
+		fetch("https://jsonplaceholder.typicode.com/users", {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({
+				id: Date.now(),
+				name: data.lastName !== null ? 
+					data.firstName + ' ' + data.lastName : data.firstName,
+				username: data.username,
+				email: data.email,
+			}),
+		})
+		.then(response => {
+			if (!response.ok) {
+				throw new Error(`Error! Status: ${response.status}`);
+			}
+			return response.json();
+		})
+		.then(json => console.log(json))
+
+		setCurrentFormState('login')
 	}
+		
 
 	return (
 		<div className="form-container">
@@ -81,7 +103,7 @@ const RegisterForm = () => {
 					errorMessage={errors.repeatPassword?.message}
 				/>
 				<div className="form-register-link-and-button">
-					<a className="form-link-3">Sign In</a>
+					<a className="form-link-3" onClick={() => setCurrentFormState('login')}>Sign In</a>
 					<input type="submit" className="submit-button" id="register-button" value="Sign Up"/>
 				</div>
 			</form>

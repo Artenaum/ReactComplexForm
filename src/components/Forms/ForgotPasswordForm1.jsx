@@ -7,7 +7,7 @@ const schema = yup.object({
 	email: yup.string().required("Email is required").email("Email not correct"),
 })
 
-const ForgotPasswordForm1 = () => {
+const ForgotPasswordForm1 = ({setCurrentFormState}) => {
 	const {
 		register,
 		handleSubmit,
@@ -19,8 +19,8 @@ const ForgotPasswordForm1 = () => {
 		resolver: yupResolver(schema),
 	})
 
-	const onSubmit = (data) => {
-		console.log(data)
+	const onSubmit = () => {
+		setCurrentFormState('forgot2')
 	}
 
 	return (
@@ -39,8 +39,8 @@ const ForgotPasswordForm1 = () => {
 				<input type="submit" className="submit-button" id="forgot-button" value="Next"/>
 			</form>
 			<div className="form-links-holder" id="form-forgot-links-holder">
-				<a className="form-link-3">Sign In</a>
-				<a className="form-link-3">Sign Up</a>
+				<a className="form-link-3" onClick={() => setCurrentFormState('login')}>Sign In</a>
+				<a className="form-link-3" onClick={() => setCurrentFormState('register')}>Sign Up</a>
 			</div>
 		</div>
 	)
